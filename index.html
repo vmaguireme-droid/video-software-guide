@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Video Rendering &amp; Avatar Software Guide with Demos</title>
+  <title>Antigravity-Driven Video &amp; Avatar Software Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -63,7 +63,6 @@
       overflow-x: hidden;
     }
 
-    /* Sticky single-line navigation */
     .site-header {
       position: sticky;
       top: 0;
@@ -116,14 +115,12 @@
       color: var(--accent);
     }
 
-    /* Main container with iPhone safe-area padding */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 2rem max(1.25rem, env(safe-area-inset-left)) calc(4rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-right));
     }
 
-    /* Editorial masthead */
     .masthead {
       padding-bottom: 1.75rem;
       border-bottom: 1px solid var(--border-hairline);
@@ -148,10 +145,9 @@
       max-width: 65ch;
     }
 
-    /* Hardware split summary */
     .hardware-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
       margin-bottom: 2.25rem;
     }
@@ -177,7 +173,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Sections */
     .section-block {
       margin-top: 2.75rem;
       scroll-margin-top: 4.25rem;
@@ -208,7 +203,6 @@
       max-width: 65ch;
     }
 
-    /* Connected segmented filter control (thumb-friendly scroll on iPhone) */
     .filter-scroll {
       max-width: 100%;
       overflow-x: auto;
@@ -265,7 +259,6 @@
       outline-offset: 1px;
     }
 
-    /* Ranked Comparison Data Table */
     .table-wrap {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -277,7 +270,7 @@
     table.rank-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 980px;
+      min-width: 1060px;
       text-align: left;
     }
 
@@ -286,7 +279,7 @@
       font-weight: 600;
       color: var(--ink-muted);
       background-color: var(--bg-subtle);
-      padding: 0.85rem 0.95rem;
+      padding: 0.85rem 0.9rem;
       border-bottom: 1px solid var(--border-hairline);
       white-space: nowrap;
     }
@@ -294,7 +287,7 @@
     .rank-table tbody td {
       font-size: var(--text-sm);
       color: var(--ink-secondary);
-      padding: 0.95rem;
+      padding: 0.9rem;
       border-bottom: 1px solid var(--border-hairline);
       vertical-align: top;
     }
@@ -352,7 +345,6 @@
       text-decoration: underline;
     }
 
-    /* Semantic status cells inside data table */
     .status-cell {
       display: inline-block;
       font-size: var(--text-sm);
@@ -400,7 +392,6 @@
       color: var(--ink-muted);
     }
 
-    /* Detailed Ranked Breakdown with Embedded Playable Demos */
     .breakdown-list {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -490,7 +481,6 @@
       font-weight: 600;
     }
 
-    /* Click-to-play lightweight YouTube demo player */
     .demo-stage {
       width: 100%;
     }
@@ -658,7 +648,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Two-Machine Workflow Pipeline */
     .workflow-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -693,7 +682,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Excluded / Avoid list */
     .avoid-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -741,8 +729,8 @@
       color: var(--ink-muted);
     }
 
-    /* Tablet & iPhone responsive breakpoints */
     @media (max-width: 960px) {
+      .hardware-grid,
       .rec-lead-grid,
       .rec-columns,
       .workflow-grid {
@@ -779,10 +767,6 @@
         padding: 1.5rem 1rem calc(3rem + env(safe-area-inset-bottom));
       }
 
-      .hardware-grid {
-        grid-template-columns: 1fr;
-      }
-
       .mobile-scroll-hint {
         display: block;
       }
@@ -815,46 +799,50 @@
       <nav class="site-nav" aria-label="Page sections">
         <a href="#ranked-table">Table</a>
         <a href="#detailed-breakdown">Demos</a>
-        <a href="#two-machine-plan">Workflow</a>
+        <a href="#agent-pipeline">Antigravity Plan</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="page-shell">
     <section class="masthead">
-      <h1>Best video and avatar software to replace FFmpeg</h1>
+      <h1>Best video and avatar software driven by Google Antigravity and Codex</h1>
       <p>
-        Ranked from #1 down to the last workable option (#8) with playable video demos, pricing, pros, cons, and real tutorial examples for a Dell Pro Max GB10 (128 GB) and Mac Studio M5 Ultra (256 GB), avoiding cloud subscriptions like Dzine or Jogg.ai.
+        Re-ranked from #1 down to the last workable tool (#9) specifically for autonomous agent control via Google Antigravity (and optional peer collaboration with OpenAI Codex) across your Dell Pro Max GB10 (128 GB) and Mac Studio M5 Ultra (256 GB), replacing FFmpeg and avoiding Dzine or Jogg.ai.
       </p>
     </section>
 
-    <section class="hardware-grid" aria-label="Hardware role summary">
+    <section class="hardware-grid" aria-label="Agent and hardware roles">
       <div class="hardware-panel">
-        <h2>Mac Studio M5 Ultra (256 GB, macOS)</h2>
-        <p>Primary commercial rendering, compositing, Unreal MetaHuman, Blender, and 2D animation studio. Apple Media Engines replace FFmpeg exports faster than real time.</p>
+        <h2>Google Antigravity (+ Optional Codex)</h2>
+        <p>Orchestrates scripts, JSON workflows, voice tracks, captions, and headless render jobs across both workstations over your local network using native REST APIs, Python, and CLI tools.</p>
       </div>
       <div class="hardware-panel">
-        <h2>Dell Pro Max GB10 (128 GB, Linux ARM64 CUDA)</h2>
-        <p>Dedicated local AI avatar and lip-sync generator. Runs full-precision open-weights talking-head models offline with zero cloud credits while commercial editors stay on the Mac.</p>
+        <h2>Dell Pro Max GB10 (128 GB CUDA)</h2>
+        <p>Headless AI avatar and lip-sync server running ComfyUI on LAN. Accepts JSON jobs from Antigravity to generate photorealistic humans, robots, and cartoon hosts offline for $0.</p>
+      </div>
+      <div class="hardware-panel">
+        <h2>Mac Studio M5 Ultra (256 GB macOS)</h2>
+        <p>Headless commercial rendering and 3D studio running Remotion, DaVinci Resolve Studio (Python API), Blender CLI, and Unreal MetaHuman batch scripts at maximum Apple Silicon speed.</p>
       </div>
     </section>
 
     <section id="ranked-table" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Ranked master comparison table</h2>
-          <p class="section-note">Tap any software title or demo link to jump directly to its embedded video demo, pros, cons, and tutorial example.</p>
+          <h2>Agent-ranked master comparison table</h2>
+          <p class="section-note">Ranked by how cleanly Google Antigravity and Codex can drive each tool headlessly without manual GUI clicking. Tap any row to jump to its playable demo.</p>
         </div>
         <div class="filter-scroll">
           <div class="filter-bar" role="radiogroup" aria-label="Filter software recommendations">
             <input type="radio" name="filter" id="f-all" value="all" checked>
-            <label for="f-all">All 8</label>
+            <label for="f-all">All 9</label>
+            <input type="radio" name="filter" id="f-agent" value="agent">
+            <label for="f-agent">Full agent API</label>
             <input type="radio" name="filter" id="f-photo" value="photo">
             <label for="f-photo">Photorealistic</label>
             <input type="radio" name="filter" id="f-toon" value="toon">
             <label for="f-toon">Robots &amp; cartoons</label>
-            <input type="radio" name="filter" id="f-mac" value="mac">
-            <label for="f-mac">Mac M5 Ultra</label>
             <input type="radio" name="filter" id="f-gb10" value="gb10">
             <label for="f-gb10">Dell GB10</label>
           </div>
@@ -867,124 +855,148 @@
             <tr>
               <th>Rank</th>
               <th>Software</th>
+              <th>Antigravity / Codex control</th>
               <th>Primary machine</th>
               <th>Cost model</th>
-              <th>Lip-sync capability</th>
+              <th>Lip-sync &amp; role</th>
               <th>Demo</th>
             </tr>
           </thead>
           <tbody>
-            <tr data-tags="all photo toon mac">
+            <tr data-tags="all agent photo toon gb10">
               <td class="rank-num">#1</td>
               <td>
-                <a class="sw-name" href="#rec-1">DaVinci Resolve Studio (or Free)</a>
-                <span class="sw-role">FFmpeg replacement &amp; mastering</span>
-              </td>
-              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
-              <td>
-                <span class="status-cell status-paid">$0 or $295 once</span>
-                <span class="cost-detail">Lifetime free updates</span>
-              </td>
-              <td>Frame-accurate master audio/video sync, Voice Isolation &amp; captions</td>
-              <td><a class="table-demo-link" href="#rec-1">Watch demo</a></td>
-            </tr>
-            <tr data-tags="all photo toon gb10">
-              <td class="rank-num">#2</td>
-              <td>
-                <a class="sw-name" href="#rec-2">ComfyUI + Wan 2.2 S2V &amp; LatentSync</a>
+                <a class="sw-name" href="#rec-1">ComfyUI + Wan 2.2 S2V &amp; LatentSync</a>
                 <span class="sw-role">Local Dzine / Jogg.ai replacement</span>
               </td>
+              <td><span class="status-cell status-free">Full REST API &amp; MCP</span></td>
               <td><span class="status-cell machine-gb10">Dell Pro Max GB10</span></td>
               <td>
                 <span class="status-cell status-free">$0 Open source</span>
                 <span class="cost-detail">Zero cloud credits</span>
               </td>
-              <td>Very high: audio-driven head motion, gestures &amp; phoneme lock</td>
+              <td>Very high lip sync for humans, robots, or cartoons via JSON jobs</td>
+              <td><a class="table-demo-link" href="#rec-1">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all agent photo toon mac gb10">
+              <td class="rank-num">#2</td>
+              <td>
+                <a class="sw-name" href="#rec-2">Remotion (Programmatic Video)</a>
+                <span class="sw-role">AI-native FFmpeg replacement</span>
+              </td>
+              <td><span class="status-cell status-free">Native Code &amp; CLI</span></td>
+              <td><span class="status-cell machine-mac">Mac M5 Ultra / GB10</span></td>
+              <td>
+                <span class="status-cell status-free">$0 Free (up to 3 people)</span>
+                <span class="cost-detail">Unlimited commercial use</span>
+              </td>
+              <td>Antigravity writes React video scenes, captions &amp; avatar overlays</td>
               <td><a class="table-demo-link" href="#rec-2">Watch demo</a></td>
             </tr>
-            <tr data-tags="all photo toon mac">
+            <tr data-tags="all agent photo toon mac">
               <td class="rank-num">#3</td>
               <td>
-                <a class="sw-name" href="#rec-3">Unreal Engine 5 + MetaHuman</a>
-                <span class="sw-role">3D photorealistic virtual studio</span>
+                <a class="sw-name" href="#rec-3">DaVinci Resolve Studio</a>
+                <span class="sw-role">Commercial mastering &amp; Magic Mask</span>
               </td>
+              <td><span class="status-cell status-free">Full Python API (-nogui)</span></td>
               <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
               <td>
-                <span class="status-cell status-free">$0 Free tier</span>
-                <span class="cost-detail">Free under $1M revenue</span>
+                <span class="status-cell status-paid">$295 once (Required)</span>
+                <span class="cost-detail">Free tier blocks Python API</span>
               </td>
-              <td>Studio-grade: true 3D facial rigs via audio solver or iPhone capture</td>
+              <td>Automated timelines, Voice Isolation, Magic Mask &amp; 4K export</td>
               <td><a class="table-demo-link" href="#rec-3">Watch demo</a></td>
             </tr>
-            <tr data-tags="all toon mac gb10">
+            <tr data-tags="all agent toon mac gb10">
               <td class="rank-num">#4</td>
               <td>
-                <a class="sw-name" href="#rec-4">Blender + Rhubarb / Audio2Face</a>
-                <span class="sw-role">3D robot &amp; cartoon animation</span>
+                <a class="sw-name" href="#rec-4">Blender + Rhubarb CLI / Audio2Face</a>
+                <span class="sw-role">Headless 3D robots &amp; cartoons</span>
               </td>
+              <td><span class="status-cell status-free">Full Python CLI &amp; MCP</span></td>
               <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
               <td>
                 <span class="status-cell status-free">$0 Open source</span>
                 <span class="cost-detail">Free forever</span>
               </td>
-              <td>High: automated phoneme mouth shapes (Rhubarb) or 3D blendshapes</td>
+              <td>Automated phoneme lip sync &amp; headless 3D robot/cartoon rendering</td>
               <td><a class="table-demo-link" href="#rec-4">Watch demo</a></td>
             </tr>
-            <tr data-tags="all toon mac">
+            <tr data-tags="all agent photo toon mac">
               <td class="rank-num">#5</td>
               <td>
-                <a class="sw-name" href="#rec-5">Moho 14 Pro</a>
+                <a class="sw-name" href="#rec-5">Unreal Engine 5 + MetaHuman</a>
+                <span class="sw-role">3D photorealistic virtual studio</span>
+              </td>
+              <td><span class="status-cell status-free">Python Batch CLI</span></td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-free">$0 Free tier</span>
+                <span class="cost-detail">Free under $1M revenue</span>
+              </td>
+              <td>Studio-grade 3D audio-to-face batch scripts for MetaHumans &amp; robots</td>
+              <td><a class="table-demo-link" href="#rec-5">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac">
+              <td class="rank-num">#6</td>
+              <td>
+                <a class="sw-name" href="#rec-6">Moho 14 Pro</a>
                 <span class="sw-role">2D cartoon &amp; robot studio</span>
               </td>
+              <td><span class="status-cell status-paid">Partial (Lua / GUI-first)</span></td>
               <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
               <td>
                 <span class="status-cell status-paid">$399.99 once</span>
                 <span class="cost-detail">Perpetual license</span>
               </td>
-              <td>High: automatic audio-to-mouth switch layers with manual polish</td>
-              <td><a class="table-demo-link" href="#rec-5">Watch demo</a></td>
+              <td>Strong automatic 2D lip sync, but requires GUI launching</td>
+              <td><a class="table-demo-link" href="#rec-6">Watch demo</a></td>
             </tr>
             <tr data-tags="all photo toon mac">
-              <td class="rank-num">#6</td>
+              <td class="rank-num">#7</td>
               <td>
-                <a class="sw-name" href="#rec-6">Apple Final Cut Pro + Motion</a>
+                <a class="sw-name" href="#rec-7">Apple Final Cut Pro + Motion</a>
                 <span class="sw-role">Fast Mac-native editing</span>
               </td>
+              <td><span class="status-cell status-paid">Limited (FCPXML only)</span></td>
               <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
               <td>
                 <span class="status-cell status-paid">$349.98 once</span>
                 <span class="cost-detail">$299.99 + $49.99</span>
               </td>
-              <td>Timeline audio-video sync and fast clip assembly with callouts</td>
-              <td><a class="table-demo-link" href="#rec-6">Watch demo</a></td>
-            </tr>
-            <tr data-tags="all toon mac">
-              <td class="rank-num">#7</td>
-              <td>
-                <a class="sw-name" href="#rec-7">Live2D Cubism + VTube Studio</a>
-                <span class="sw-role">Live 2D illustrated puppeteering</span>
-              </td>
-              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
-              <td>
-                <span class="status-cell status-sub">$0 Free / ~$14/mo Pro</span>
-                <span class="cost-detail">Free tier has limits</span>
-              </td>
-              <td>High: real-time microphone phoneme morphing &amp; webcam tracking</td>
+              <td>Agent can write XML timelines, but export is manual in GUI</td>
               <td><a class="table-demo-link" href="#rec-7">Watch demo</a></td>
             </tr>
             <tr data-tags="all toon mac">
               <td class="rank-num">#8</td>
               <td>
-                <a class="sw-name" href="#rec-8">Adobe Character Animator (Starter)</a>
-                <span class="sw-role">Instant template puppeteering</span>
+                <a class="sw-name" href="#rec-8">Live2D Cubism + VTube Studio</a>
+                <span class="sw-role">Live 2D illustrated puppeteering</span>
               </td>
+              <td><span class="status-cell status-paid">Partial (WebSocket live)</span></td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-sub">$0 Free / ~$14/mo Pro</span>
+                <span class="cost-detail">Free tier has limits</span>
+              </td>
+              <td>Real-time mic lip sync; API triggers hotkeys during live capture</td>
+              <td><a class="table-demo-link" href="#rec-8">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac">
+              <td class="rank-num">#9</td>
+              <td>
+                <a class="sw-name" href="#rec-9">Adobe Character Animator (Starter)</a>
+                <span class="sw-role">Manual template puppeteering</span>
+              </td>
+              <td><span class="status-cell status-sub">Manual GUI Only</span></td>
               <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
               <td>
                 <span class="status-cell status-sub">$0 Starter / $69.99/mo Pro</span>
-                <span class="cost-detail">Use free Starter tier only</span>
+                <span class="cost-detail">Free Starter tier only</span>
               </td>
-              <td>High: instant webcam and microphone lip sync with built-in puppets</td>
-              <td><a class="table-demo-link" href="#rec-8">Watch demo</a></td>
+              <td>Instant webcam/mic cartoon lip sync; cannot be driven headlessly</td>
+              <td><a class="table-demo-link" href="#rec-9">Watch demo</a></td>
             </tr>
           </tbody>
         </table>
@@ -995,90 +1007,29 @@
     <section id="detailed-breakdown" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Playable demos, pros, cons, and tutorial examples</h2>
-          <p class="section-note">Tap any video preview to play inline on iPhone or desktop, or tap Open in YouTube for full-screen native playback.</p>
+          <h2>Playable demos, agent control, pros, cons, and examples</h2>
+          <p class="section-note">Tap any video preview to play inline on iPhone Safari, or tap Open in YouTube for full-screen native playback.</p>
         </div>
       </div>
 
       <div class="breakdown-list">
-        <article id="rec-1" class="rec-item" data-tags="all photo toon mac">
+        <article id="rec-1" class="rec-item" data-tags="all agent photo toon gb10">
           <div class="rec-top">
             <div class="rec-title-group">
               <span class="rec-rank-label">#1</span>
-              <h3>DaVinci Resolve Studio (or Free Edition)</h3>
-            </div>
-            <span class="rec-meta">Best overall FFmpeg replacement &middot; Mac Studio M5 Ultra</span>
-          </div>
-          <div class="rec-lead-grid">
-            <div>
-              <p class="rec-summary">
-                The undisputed commercial cornerstone for replacing FFmpeg. It combines non-linear video editing, Fusion compositing, Fairlight studio audio mastering, automatic subtitles, and hardware-accelerated 4K rendering in one Mac-native app.
-              </p>
-              <div class="rec-specs-block">
-                <span><strong>Cost:</strong> $0 (Free, 4K 60fps, no watermark) or $295 one-time (Studio)</span>
-                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
-                <span><strong>Best role:</strong> Final rendering, background cutout, audio &amp; captions</span>
-              </div>
-            </div>
-            <div class="demo-stage">
-              <div class="demo-player" data-video-id="LmP7DRts9X8" data-title="DaVinci Resolve Magic Mask demo">
-                <button type="button" class="demo-facade" aria-label="Play DaVinci Resolve Magic Mask demo">
-                  <img src="https://i.ytimg.com/vi/LmP7DRts9X8/hqdefault.jpg" alt="DaVinci Resolve Magic Mask demo thumbnail" loading="lazy">
-                  <span class="demo-scrim"></span>
-                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                  <span class="demo-overlay-caption">Demo: Magic Mask background cutout (2:11)</span>
-                </button>
-              </div>
-              <div class="demo-footer">
-                <span>Creator Fix &middot; Magic Mask workflow</span>
-                <a href="https://www.youtube.com/watch?v=LmP7DRts9X8" target="_blank" rel="noopener">Open in YouTube</a>
-              </div>
-            </div>
-          </div>
-          <div class="rec-columns">
-            <div class="rec-col pros">
-              <h4>Pros</h4>
-              <ul>
-                <li>Replaces FFmpeg completely with visual timelines and blazing Apple Media Engine encoding.</li>
-                <li>Studio Magic Mask cleanly cuts out avatars and robots without needing a green screen.</li>
-                <li>Built-in Fairlight Voice Isolation and auto-captions save hours per tutorial.</li>
-                <li>One-time $295 perpetual license includes lifetime updates with zero monthly subscription.</li>
-              </ul>
-            </div>
-            <div class="rec-col cons">
-              <h4>Cons</h4>
-              <ul>
-                <li>Does not generate talking avatars on its own; pairs with #2 through #8 for presenter clips.</li>
-                <li>No native Linux ARM64 build for the Dell Pro Max GB10 (runs on Mac Studio only).</li>
-                <li>Magic Mask, Voice Isolation, and auto-subtitles require the paid Studio tier.</li>
-              </ul>
-            </div>
-            <div class="rec-col example">
-              <h4>Tutorial example</h4>
-              <p>
-                Layer a 4K software screen recording on Track 1 and a lip-synced instructor clip from your GB10 on Track 2. Cut out the background with Magic Mask, clean narration with Voice Isolation, auto-generate captions, and export a 10-minute 4K MP4 in roughly 90 seconds.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <article id="rec-2" class="rec-item" data-tags="all photo toon gb10">
-          <div class="rec-top">
-            <div class="rec-title-group">
-              <span class="rec-rank-label">#2</span>
               <h3>ComfyUI with Wan 2.2 S2V, InfiniteTalk &amp; LatentSync</h3>
             </div>
-            <span class="rec-meta">Direct local replacement for Dzine &amp; Jogg.ai &middot; Dell Pro Max GB10</span>
+            <span class="rec-meta">Best Antigravity-driven avatar engine &middot; Dell Pro Max GB10</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                The closest local alternative to Dzine and Jogg.ai running 100% offline on your own hardware. Your GB10's 128 GB of unified CUDA memory handles full-precision 14B speech-to-video models with zero cloud fees.
+                Jumps to #1 when driven by Google Antigravity. ComfyUI exposes a native HTTP/WebSocket JSON API over your LAN, letting Antigravity dispatch full-precision photorealistic human, robot, and cartoon lip-sync jobs straight to your GB10's 128 GB CUDA memory completely hands-free.
               </p>
               <div class="rec-specs-block">
-                <span><strong>Cost:</strong> $0 (Free, open source; zero per-minute credits)</span>
+                <span><strong>Agent Control:</strong> Full headless REST/WebSocket API + MCP (100% automated)</span>
+                <span><strong>Cost:</strong> $0 (Free, open source; zero cloud fees)</span>
                 <span><strong>Machine:</strong> Dell Pro Max GB10 (128 GB CUDA)</span>
-                <span><strong>Best role:</strong> Image + narration audio to lip-synced avatar video</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1100,60 +1051,60 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>Completely free and open source with zero per-minute credits, watermarks, or cloud uploads.</li>
-                <li>Works identically for photorealistic humans, glossy 3D robots, and cartoon portraits.</li>
-                <li>Generates natural blinking, head turns, and gestures alongside sharp phoneme lip sync.</li>
-                <li>128 GB unified memory on the GB10 runs full-quality weights without memory bottlenecks.</li>
+                <li>Built to be driven by AI agents: Antigravity submits workflow JSONs and downloads finished clips automatically.</li>
+                <li>Directly replaces Dzine and Jogg.ai locally for $0 with zero watermarks or credit caps.</li>
+                <li>Works identically for photorealistic humans, 3D robots, and cartoon characters from one portrait.</li>
+                <li>128 GB unified memory on the GB10 loads full 14B models without memory swapping.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Node-based workflow requires initial setup and model downloads before first use.</li>
-                <li>Renders slower than real time, so long lessons work best split into 30-to-60 second clips.</li>
-                <li>Occasional subtle AI artifacts can appear on rapid hand movements or busy backgrounds.</li>
+                <li>Requires initial ComfyUI model installation on the GB10 (Antigravity can automate this setup once).</li>
+                <li>Renders slower than real time, so Antigravity should automatically chunk scripts into 30-to-60 second clips.</li>
+                <li>Complex hand motion can occasionally show minor diffusion drift compared to true 3D rigs.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Antigravity tutorial example</h4>
               <p>
-                Feed one crisp portrait of a photorealistic instructor (or a matte-white teaching robot) plus a 45-second narration clip into Wan 2.2 S2V on your GB10, lock phonemes with LatentSync, and send the finished talking clip over LAN to your Mac Studio for Resolve compositing.
+                Tell Antigravity: "Turn this lesson script into a 5-part tutorial with our photorealistic teacher." Antigravity splits the script, synthesizes narration audio, POSTs all 5 segments to ComfyUI Wan 2.2 S2V + LatentSync on your GB10, and saves 5 lip-synced clips onto your external drive automatically.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-3" class="rec-item" data-tags="all photo toon mac">
+        <article id="rec-2" class="rec-item" data-tags="all agent photo toon mac gb10">
           <div class="rec-top">
             <div class="rec-title-group">
-              <span class="rec-rank-label">#3</span>
-              <h3>Unreal Engine 5 with MetaHuman Creator &amp; Animator</h3>
+              <span class="rec-rank-label">#2</span>
+              <h3>Remotion (Programmatic Video Renderer)</h3>
             </div>
-            <span class="rec-meta">Highest-fidelity 3D photorealism &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">Best AI-native FFmpeg replacement &middot; Mac M5 Ultra / GB10</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                When you want broadcast-grade photorealistic human presenters with zero AI warping or flickering, Unreal Engine 5 and MetaHuman provide genuine 3D digital humans inside controllable virtual studios alongside 3D robots.
+                The single best FFmpeg replacement when Google Antigravity and OpenAI Codex are writing your video pipeline. Instead of fragile FFmpeg filter strings, Antigravity writes crisp React/TypeScript video templates with animated slides, kinetic captions, callouts, and picture-in-picture avatars, then renders 4K MP4s via CLI.
               </p>
               <div class="rec-specs-block">
-                <span><strong>Cost:</strong> $0 (Free under $1M gross revenue; royalty-free for free tutorials)</span>
-                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
-                <span><strong>Best role:</strong> Artifact-free photorealistic human &amp; robot 3D studio</span>
+                <span><strong>Agent Control:</strong> Native Code-First CLI (Ideal for Antigravity &amp; Codex)</span>
+                <span><strong>Cost:</strong> $0 Free for individuals and teams up to 3 people (no watermark)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra natively (also viable on GB10 with ARM64 Chromium)</span>
               </div>
             </div>
             <div class="demo-stage">
-              <div class="demo-player" data-video-id="HG4dUUbK4gY" data-title="Unreal Engine MetaHuman audio lip sync demo">
-                <button type="button" class="demo-facade" aria-label="Play Unreal Engine MetaHuman lip sync demo">
-                  <img src="https://i.ytimg.com/vi/HG4dUUbK4gY/hqdefault.jpg" alt="Unreal Engine MetaHuman lip sync demo thumbnail" loading="lazy">
+              <div class="demo-player" data-video-id="5NRAOnKc3c8" data-title="Remotion AI motion graphics video demo">
+                <button type="button" class="demo-facade" aria-label="Play Remotion AI video demo">
+                  <img src="https://i.ytimg.com/vi/5NRAOnKc3c8/hqdefault.jpg" alt="Remotion AI video rendering demo thumbnail" loading="lazy">
                   <span class="demo-scrim"></span>
                   <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                  <span class="demo-overlay-caption">Demo: MetaHuman audio &amp; webcam lip sync (6:36)</span>
+                  <span class="demo-overlay-caption">Demo: Creating videos with AI and Remotion (5:23)</span>
                 </button>
               </div>
               <div class="demo-footer">
-                <span>Reality Forge &middot; Recorded audio lip sync</span>
-                <a href="https://www.youtube.com/watch?v=HG4dUUbK4gY" target="_blank" rel="noopener">Open in YouTube</a>
+                <span>Remotion Official &middot; AI-driven video rendering</span>
+                <a href="https://www.youtube.com/watch?v=5NRAOnKc3c8" target="_blank" rel="noopener">Open in YouTube</a>
               </div>
             </div>
           </div>
@@ -1161,46 +1112,107 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>True 3D facial rigging delivers unmatched lip sync, crisp teeth, and natural eye contact.</li>
-                <li>Audio-to-face solving or free iPhone Live Link Face capture produces cinematic realism.</li>
-                <li>256 GB on the Mac Studio M5 Ultra easily handles strand hair, studio lighting, and 4K sets.</li>
-                <li>Completely free for free tutorials and commercial projects under $1M revenue.</li>
+                <li>Antigravity and Codex excel at React/TypeScript, making complex tutorial animations effortless to generate and revise.</li>
+                <li>Replaces 100% of manual timeline assembly for slides, lower thirds, word-highlighted captions, and avatar overlays.</li>
+                <li>Completely free for solo creators and teams up to 3 people with zero feature locks.</li>
+                <li>Every tutorial becomes version-controlled and re-renderable in one command if you fix a typo.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Steepest initial learning curve for lighting, camera sequencing, and Movie Render Queue.</li>
-                <li>Projects and high-resolution studio assets require substantial external drive space.</li>
-                <li>No one-click Linux ARM64 editor build for the GB10 without compiling from source.</li>
+                <li>Does not generate 3D characters or lip sync itself; composites presenter clips from #1, #4, or #5.</li>
+                <li>Does not include broadcast color grading or AI Magic Mask cutout like DaVinci Resolve Studio.</li>
+                <li>Browser-based frame rendering uses Chromium under the hood rather than a traditional NLE timeline.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Antigravity tutorial example</h4>
               <p>
-                Stage a photorealistic MetaHuman teacher beside a 3D whiteboard and an animated robot co-host in a sunlit virtual lab. Drive both characters' mouths directly from recorded lesson audio, switch between virtual cameras, and export clean 4K frames from Movie Render Queue.
+                Give Antigravity your lesson outline and the lip-synced avatar clips from your GB10. Antigravity builds a Remotion composition with animated diagrams, synchronized highlighted subtitles, smooth zoom callouts, and your talking instructor framed cleanly in the corner, then renders a finished 4K MP4 unattended.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-4" class="rec-item" data-tags="all toon mac gb10">
+        <article id="rec-3" class="rec-item" data-tags="all agent photo toon mac">
           <div class="rec-top">
             <div class="rec-title-group">
-              <span class="rec-rank-label">#4</span>
-              <h3>Blender with Rhubarb Lip Sync or NVIDIA Audio2Face</h3>
+              <span class="rec-rank-label">#3</span>
+              <h3>DaVinci Resolve Studio (Paid License Required for Agents)</h3>
             </div>
-            <span class="rec-meta">Best free 3D robot &amp; cartoon suite &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">Best commercial mastering &amp; Magic Mask &middot; Mac Studio M5 Ultra</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                The premier open-source 3D creation suite for building and animating custom robot teachers, stylized cartoon mentors, and 2D Grease Pencil characters, with native Metal GPU rendering on your Mac Studio.
+                The strongest commercial finishing suite with a real headless mode and external Python API. Critical catch for agent workflows: Blackmagic blocked external Python scripting on the Free edition starting in version 21.1, so the one-time $295 Studio license is strictly required for Antigravity automation.
               </p>
               <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Full External Python API + Headless Mode (Studio license required)</span>
+                <span><strong>Cost:</strong> $295 one-time perpetual license (Free tier cannot be scripted externally)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon; no Linux ARM64 build)</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="LmP7DRts9X8" data-title="DaVinci Resolve Magic Mask demo">
+                <button type="button" class="demo-facade" aria-label="Play DaVinci Resolve Magic Mask demo">
+                  <img src="https://i.ytimg.com/vi/LmP7DRts9X8/hqdefault.jpg" alt="DaVinci Resolve Magic Mask demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Magic Mask background cutout (2:11)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Creator Fix &middot; Magic Mask workflow</span>
+                <a href="https://www.youtube.com/watch?v=LmP7DRts9X8" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Full external Python scripting lets Antigravity import clips, assemble timelines, and trigger 4K exports automatically.</li>
+                <li>Studio unlocks Magic Mask background cutout, Fairlight Voice Isolation, and automatic subtitles.</li>
+                <li>Fastest broadcast-grade hardware encoding on Apple M5 Ultra Media Engines.</li>
+                <li>One-time $295 perpetual license with lifetime updates and zero recurring subscriptions.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Free version is no longer usable for Antigravity automation because external Python scripting is blocked.</li>
+                <li>No native Linux ARM64 build for the Dell Pro Max GB10 (runs on Mac Studio only).</li>
+                <li>Does not generate avatars itself; finishes clips created by #1, #4, or #5.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Antigravity tutorial example</h4>
+              <p>
+                Antigravity runs a headless Python script against DaVinci Resolve Studio on your Mac Studio to ingest your screen recording and GB10 avatar clips, assemble the timeline, apply your saved Voice Isolation preset, queue a 4K H.265 export, and deliver a broadcast-clean tutorial ready for YouTube.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-4" class="rec-item" data-tags="all agent toon mac gb10">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#4</span>
+              <h3>Blender with Rhubarb Lip Sync CLI or NVIDIA Audio2Face</h3>
+            </div>
+            <span class="rec-meta">Best headless 3D robot &amp; cartoon engine &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                Arguably the most agent-friendly 3D studio on the planet. Because Blender runs completely headless from the command line via Python and pairs seamlessly with the Rhubarb Lip Sync CLI, Antigravity can animate and render custom 3D robot and cartoon teachers unattended.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Full Headless Python CLI + Blender MCP (100% automated)</span>
                 <span><strong>Cost:</strong> $0 (Free, open source forever)</span>
-                <span><strong>Machine:</strong> Mac Studio M5 Ultra (optional GB10 community build)</span>
-                <span><strong>Best role:</strong> Custom 3D robots, Pixar-style cartoons &amp; alpha overlays</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Metal GPU; community ARM64 CUDA for GB10)</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1222,46 +1234,107 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>Total creative freedom for custom robot designs, LED visor mouths, and cartoon rigs.</li>
-                <li>Free Rhubarb Lip Sync add-on maps narration audio to mouth shapes automatically in seconds.</li>
-                <li>Eevee viewport renders transparent-background character overlays rapidly on M5 Ultra.</li>
-                <li>Built-in Video Sequence Editor can also replace simple FFmpeg assembly tasks.</li>
+                <li>Full Python API lets Antigravity load rigged robots, inject lip-sync keyframes, move cameras, and render headlessly.</li>
+                <li>Rhubarb Lip Sync CLI converts narration WAV files into mouth-shape JSON automatically in seconds.</li>
+                <li>Eevee renders transparent ProRes 4444 overlays rapidly on Mac Studio M5 Ultra for Remotion or Resolve.</li>
+                <li>100% free and open source with zero licensing limits.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Rigging a character from scratch takes practice (accelerated by pre-rigged models).</li>
-                <li>Less suited for hyper-realistic human skin and hair than Unreal Engine MetaHumans.</li>
-                <li>Linux ARM64 GPU acceleration on the GB10 requires community CUDA builds.</li>
+                <li>Requires acquiring or building one clean pre-rigged robot or cartoon template file up front.</li>
+                <li>Less photorealistic for human skin and hair than Unreal MetaHumans or Wan 2.2 S2V.</li>
+                <li>GB10 GPU rendering requires community Linux ARM64 CUDA builds rather than official binaries.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Antigravity tutorial example</h4>
               <p>
-                Load a pre-rigged friendly robot teacher with an animated glowing visor mouth, feed your 5-minute narration WAV into Rhubarb Lip Sync to populate mouth keyframes automatically, add reusable pointing gestures, and render a transparent ProRes 4444 overlay in Eevee.
+                Antigravity runs Rhubarb Lip Sync CLI on your narration audio to generate mouth timings, launches Blender headlessly with a Python script to keyframe your pre-rigged robot teacher's LED mouth and pointing gestures, and exports a transparent 4K clip straight into your Remotion or Resolve build.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-5" class="rec-item" data-tags="all toon mac">
+        <article id="rec-5" class="rec-item" data-tags="all agent photo toon mac">
           <div class="rec-top">
             <div class="rec-title-group">
               <span class="rec-rank-label">#5</span>
-              <h3>Moho 14 Pro</h3>
+              <h3>Unreal Engine 5 with MetaHuman Creator &amp; Animator</h3>
             </div>
-            <span class="rec-meta">Fastest commercial 2D character studio &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">Artifact-free 3D photorealistic batch studio &middot; Mac Studio M5 Ultra</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                The strongest non-subscription commercial 2D animation software on macOS. Built for creators who want polished, broadcast-style 2D cartoon and 2D robot teachers without paying monthly Adobe fees.
+                Epic ships built-in MetaHuman Animator Python batch scripts so Antigravity can automate audio-to-face lip sync and Movie Render Queue 4K exports on your Mac Studio M5 Ultra, producing true 3D photorealistic human and robot presenters with zero AI flickering.
               </p>
               <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Headless Python Batch Scripts + Movie Render Queue CLI</span>
+                <span><strong>Cost:</strong> $0 (Free under $1M gross revenue; royalty-free for free tutorials)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (256 GB natively; GB10 requires source build)</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="HG4dUUbK4gY" data-title="Unreal Engine MetaHuman audio lip sync demo">
+                <button type="button" class="demo-facade" aria-label="Play Unreal Engine MetaHuman lip sync demo">
+                  <img src="https://i.ytimg.com/vi/HG4dUUbK4gY/hqdefault.jpg" alt="Unreal Engine MetaHuman lip sync demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: MetaHuman audio &amp; webcam lip sync (6:36)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Reality Forge &middot; Recorded audio lip sync</span>
+                <a href="https://www.youtube.com/watch?v=HG4dUUbK4gY" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Native Unreal Python API lets Antigravity batch-process folders of lesson audio into MetaHuman animations overnight.</li>
+                <li>True 3D facial rigs eliminate mouth blurring, teeth morphing, and AI diffusion flicker completely.</li>
+                <li>256 GB on Mac Studio M5 Ultra easily runs full cinematic hair strands and multi-camera virtual classrooms.</li>
+                <li>Free for educational tutorials and projects under $1M revenue.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Heavy initial project setup (lighting, MetaHuman import, and studio template) before automation runs smoothly.</li>
+                <li>Large project sizes require storing Unreal assets on your external 2 TB drive.</li>
+                <li>No prebuilt Linux ARM64 editor for the Dell GB10 without compiling from source.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Antigravity tutorial example</h4>
+              <p>
+                Once your virtual studio level is saved on your Mac Studio, Antigravity drops new lesson WAV files into your audio folder, invokes Unreal's built-in Python audio-performance script headlessly to solve MetaHuman lip sync, and triggers Movie Render Queue to output clean 4K presenter takes.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-6" class="rec-item" data-tags="all toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#6</span>
+              <h3>Moho 14 Pro</h3>
+            </div>
+            <span class="rec-meta">Semi-automated 2D cartoon studio &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                Drops behind #1 through #5 in an Antigravity-driven stack because Moho is GUI-first rather than a headless API engine. Still a great non-subscription commercial choice if you want to produce 2D cartoon or retro robot hosts manually with Lua helper scripts.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Partial (Antigravity can write Lua scripts, but GUI interaction is needed)</span>
                 <span><strong>Cost:</strong> $399.99 one-time perpetual license</span>
                 <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
-                <span><strong>Best role:</strong> Fast repeatable 2D cartoon &amp; robot tutorial hosts</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1284,45 +1357,44 @@
               <h4>Pros</h4>
               <ul>
                 <li>One-time $399.99 perpetual license with fast native Apple Silicon performance.</li>
-                <li>Built-in automatic lip sync maps voice files to crisp cartoon mouth shapes in seconds.</li>
-                <li>Smart Bones rigging makes head turns and gestures reusable across every tutorial episode.</li>
-                <li>Much faster weekly episode turnaround than 3D animation once your rig is ready.</li>
+                <li>Built-in automatic lip sync maps voice files to crisp cartoon mouth shapes quickly.</li>
+                <li>Antigravity can write custom Lua 5.4 scripts to speed up switch-layer imports inside Moho.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
+                <li>Not built for fully unattended headless batch rendering like Blender, ComfyUI, or Remotion.</li>
                 <li>Strictly 2D illustrated and vector styles; cannot create photorealistic human avatars.</li>
-                <li>Higher upfront cost ($399.99) compared to free open-source options like Blender.</li>
-                <li>macOS and Windows only (no Linux support for the Dell GB10).</li>
+                <li>Higher upfront cost ($399.99) when Blender (#4) is free and fully agent-scriptable.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Hybrid workflow example</h4>
               <p>
-                Rig a cheerful 2D cartoon professor or retro robot mascot once with 10 mouth shapes and saved pointing poses. For each lesson, drop in your 8-minute voiceover to auto-sync the whole talk track in seconds, export with transparency, and composite over your slides in Resolve.
+                Use Antigravity to generate a clean voiceover and Rhubarb mouth-cue file, open your rigged 2D cartoon professor in Moho 14 Pro to apply the switch layer and quick hand gestures in minutes, and export a transparent clip for Remotion or Resolve.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-6" class="rec-item" data-tags="all photo toon mac">
+        <article id="rec-7" class="rec-item" data-tags="all photo toon mac">
           <div class="rec-top">
             <div class="rec-title-group">
-              <span class="rec-rank-label">#6</span>
+              <span class="rec-rank-label">#7</span>
               <h3>Apple Final Cut Pro + Apple Motion</h3>
             </div>
-            <span class="rec-meta">Simpler Mac-native FFmpeg replacement &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">XML-only automation &middot; Mac Studio M5 Ultra</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                A streamlined, one-time-purchase alternative to DaVinci Resolve if you want the simplest, fastest Mac-native tutorial assembly and reusable animated callouts with minimal interface complexity.
+                Fast for human editors on Mac, but weak for autonomous AI agent control. Unlike DaVinci Resolve Studio or Remotion, Final Cut Pro has no external Python scripting or headless render API, limiting Antigravity to generating FCPXML project files for manual import.
               </p>
               <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Limited (FCPXML timeline generation only; manual GUI export)</span>
                 <span><strong>Cost:</strong> $299.99 (Final Cut Pro) + $49.99 (Motion) one-time</span>
                 <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
-                <span><strong>Best role:</strong> High-speed Mac editing &amp; reusable tutorial callouts</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1344,46 +1416,45 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>Deepest optimization for Apple M5 Ultra Media Engines with near-instant exports.</li>
-                <li>Magnetic timeline makes trimming pauses and syncing screen recordings effortless.</li>
-                <li>Apple Motion ($49.99) creates reusable animated callout boxes, arrows, and lower thirds.</li>
-                <li>One-time Mac App Store purchase with years of free Apple updates.</li>
+                <li>Near-instant Apple Media Engine exports when editing manually.</li>
+                <li>Antigravity can generate valid FCPXML files to pre-assemble rough cuts automatically.</li>
+                <li>One-time purchase with easy reusable Motion callout templates.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Does not generate avatars or lip sync itself; requires pairing with #2, #3, #4, or #5.</li>
-                <li>Less advanced built-in background cutout and audio cleanup than DaVinci Resolve Studio.</li>
-                <li>macOS exclusive (will not run on Linux or Windows).</li>
+                <li>No headless Python render API; you still have to click Import and Export in the Mac UI.</li>
+                <li>Far less automatable than Remotion (#2) or DaVinci Resolve Studio (#3).</li>
+                <li>macOS exclusive with no built-in avatar generation.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Hybrid workflow example</h4>
               <p>
-                Place a lip-synced presenter clip from your GB10 next to a macOS screen capture on the magnetic timeline, drop reusable Apple Motion callout arrows onto UI buttons as your teacher explains each step, and render a 4K HEVC tutorial faster than real time.
+                Have Antigravity generate an FCPXML timeline pre-syncing your screen recordings and GB10 avatar clips, double-click the XML file to open it in Final Cut Pro, make quick visual tweaks, and hit Export.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-7" class="rec-item" data-tags="all toon mac">
+        <article id="rec-8" class="rec-item" data-tags="all toon mac">
           <div class="rec-top">
             <div class="rec-title-group">
-              <span class="rec-rank-label">#7</span>
+              <span class="rec-rank-label">#8</span>
               <h3>Live2D Cubism + VTube Studio</h3>
             </div>
-            <span class="rec-meta">Real-time 2D illustrated puppeteering &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">WebSocket live puppeteering &middot; Mac Studio M5 Ultra</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                Ideal if you want to record an expressive 2D illustrated cartoon or cute robot teacher live while speaking into your microphone, eliminating render wait times completely.
+                Built for real-time human streaming rather than unattended batch rendering, though VTube Studio does provide a local WebSocket API that Antigravity can call to trigger expressions and pose hotkeys while playing synthesized audio.
               </p>
               <div class="rec-specs-block">
+                <span><strong>Agent Control:</strong> Partial (WebSocket API triggers expressions; needs live screen/OBS capture)</span>
                 <span><strong>Cost:</strong> $0 (Free limited tier) or ~$14/month (Cubism Pro)</span>
                 <span><strong>Machine:</strong> Mac Studio M5 Ultra (macOS)</span>
-                <span><strong>Best role:</strong> Single-take live 2D illustrated character commentary</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1405,45 +1476,45 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>Records smooth lip sync, eye blinks, and head tilts live in one pass with zero render wait.</li>
-                <li>Fluid 2.5D motion from flat layered artwork gives charming, lively expressions.</li>
-                <li>Free tiers let you test and record basic rigs before spending anything.</li>
+                <li>VTube Studio WebSocket API allows Antigravity to trigger smiles, nods, and reactions programmatically.</li>
+                <li>Zero wait time for live one-take illustrated cartoon or robot commentary.</li>
+                <li>Free tiers let you experiment before spending money.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Cannot create photorealistic human avatars; style leans illustrated or VTuber-focused.</li>
-                <li>Custom model rigging has a steep learning curve unless you buy a ready-made rig.</li>
-                <li>Upgrading beyond Free limits to Cubism Pro requires a recurring subscription (~$14/month).</li>
+                <li>Requires real-time capture (such as OBS) rather than faster-than-real-time headless rendering.</li>
+                <li>Cannot generate photorealistic human teachers; Pro authoring requires a subscription.</li>
+                <li>Custom 2D model rigging has a steep learning curve.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Hybrid workflow example</h4>
               <p>
-                Load an illustrated cartoon robot mascot into VTube Studio on your Mac Studio over a solid green backdrop, record your screen and live lip-synced robot commentary together in a single take, and key out the green background in DaVinci Resolve.
+                Route generated tutorial audio into a virtual mic feeding VTube Studio while Antigravity triggers expression hotkeys via WebSocket, capturing the green-screened illustrated robot live for quick compositing.
               </p>
             </div>
           </div>
         </article>
 
-        <article id="rec-8" class="rec-item" data-tags="all toon mac">
+        <article id="rec-9" class="rec-item" data-tags="all toon mac">
           <div class="rec-top">
             <div class="rec-title-group">
-              <span class="rec-rank-label">#8</span>
+              <span class="rec-rank-label">#9</span>
               <h3>Adobe Character Animator (Starter Mode)</h3>
             </div>
-            <span class="rec-meta">Last workable zero-cost option &middot; Mac Studio M5 Ultra</span>
+            <span class="rec-meta">Last workable fallback (manual only) &middot; Mac Studio M5 Ultra</span>
           </div>
           <div class="rec-lead-grid">
             <div>
               <p class="rec-summary">
-                Ranks last among workable options because only its free Starter Mode avoids Adobe's steep Creative Cloud subscription. It stays useful strictly for ultra-fast, zero-setup cartoon intros using built-in puppets.
+                Ranks last because it has zero headless API for Google Antigravity or Codex and locks custom puppets behind Adobe's steep Creative Cloud subscription. Use it only if you occasionally want to record a quick manual webcam intro yourself for $0.
               </p>
               <div class="rec-specs-block">
-                <span><strong>Cost:</strong> $0 (Starter Mode free tier; skip $69.99/mo Pro plan)</span>
+                <span><strong>Agent Control:</strong> Manual GUI Only (Cannot be driven headlessly by Antigravity)</span>
+                <span><strong>Cost:</strong> $0 (Starter Mode free tier; skip $69.99/mo Pro subscription)</span>
                 <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
-                <span><strong>Best role:</strong> Instant template-based cartoon intros &amp; callouts</span>
               </div>
             </div>
             <div class="demo-stage">
@@ -1465,23 +1536,22 @@
             <div class="rec-col pros">
               <h4>Pros</h4>
               <ul>
-                <li>Free Starter Mode runs natively on Apple Silicon with instant webcam and mic lip sync.</li>
-                <li>Zero rigging required; record a talking cartoon or robot puppet in under five minutes.</li>
-                <li>Exports clean video clips ready to drop directly into DaVinci Resolve or Final Cut Pro.</li>
+                <li>Free Starter Mode works natively on Apple Silicon with instant webcam and mic lip sync.</li>
+                <li>Zero setup required to manually record a quick 60-second cartoon intro.</li>
               </ul>
             </div>
             <div class="rec-col cons">
               <h4>Cons</h4>
               <ul>
-                <li>Free Starter Mode restricts you to Adobe's built-in puppets and simplified controls.</li>
-                <li>Importing custom characters locks behind Creative Cloud Pro (~$69.99/month).</li>
-                <li>Strictly 2D cartoons; no photorealistic avatars and no Linux support for the GB10.</li>
+                <li>Cannot be automated or driven headlessly by Antigravity or Codex.</li>
+                <li>Free tier restricts you to built-in puppets; custom characters require ~$69.99/month Creative Cloud.</li>
+                <li>Strictly 2D cartoons; no photorealistic avatars and no Linux support.</li>
               </ul>
             </div>
             <div class="rec-col example">
-              <h4>Tutorial example</h4>
+              <h4>Manual fallback example</h4>
               <p>
-                Open Starter Mode, pick a built-in cartoon robot puppet, read a punchy 60-second tutorial intro into your microphone while nodding naturally on webcam, and export the clip as a fun opener before cutting to your main screen recording.
+                When you want a fast human-performed opener without touching AI models, pick a built-in Starter robot puppet, record a 45-second welcome on webcam, and drop the exported clip into your Antigravity Remotion or Resolve project.
               </p>
             </div>
           </div>
@@ -1489,31 +1559,31 @@
       </div>
     </section>
 
-    <section id="two-machine-plan" class="section-block">
+    <section id="agent-pipeline" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Recommended two-machine production workflow</h2>
-          <p class="section-note">How to combine Ranks #1 through #4 across your Dell Pro Max GB10 and Mac Studio M5 Ultra for zero monthly fees.</p>
+          <h2>How Antigravity (and optional Codex) drive this stack end-to-end</h2>
+          <p class="section-note">A zero-subscription, fully scriptable production loop spanning your Dell Pro Max GB10, Mac Studio M5 Ultra, and shared external drive.</p>
         </div>
       </div>
 
       <div class="workflow-grid">
         <div class="workflow-step">
-          <h3>Step 1: Generate talking presenters on Dell GB10</h3>
+          <h3>Step 1: Script, audio &amp; peer review</h3>
           <p>
-            Run ComfyUI with Wan 2.2 S2V and LatentSync (#2) on the GB10's 128 GB CUDA memory to convert voiceover clips and character portraits (photorealistic humans, robots, or cartoons) into lip-synced presenter footage offline.
+            Google Antigravity writes the lesson script, scene timings, and narration tracks on your external 2 TB drive. If you also bring in OpenAI Codex as a peer in its own official CLI harness, it can review or generate Remotion React components and Python render scripts via shared workspace files.
           </p>
         </div>
         <div class="workflow-step">
-          <h3>Step 2: Render 3D/2D hero rigs on Mac Studio</h3>
+          <h3>Step 2: Headless avatar &amp; robot rendering</h3>
           <p>
-            When you need full 3D studio cameras or repeatable mascots with zero AI artifacts, animate photorealistic MetaHumans in Unreal Engine 5 (#3) and custom robots or cartoon teachers in Blender (#4) or Moho 14 Pro (#5).
+            Antigravity dispatches photorealistic human, robot, or cartoon talking-head jobs via HTTP JSON to ComfyUI Wan 2.2 S2V + LatentSync (#1) on your Dell GB10 (128 GB), or launches Blender + Rhubarb CLI (#4) and Unreal MetaHuman Python batch scripts (#5) on your Mac Studio M5 Ultra (256 GB).
           </p>
         </div>
         <div class="workflow-step">
-          <h3>Step 3: Master and export in DaVinci Resolve</h3>
+          <h3>Step 3: Automated final assembly</h3>
           <p>
-            Combine your screen recordings, slides, and avatar clips in DaVinci Resolve Studio (#1) on the Mac Studio M5 Ultra. Cut out backgrounds with Magic Mask, clean narration with Voice Isolation, auto-caption, and render 4K tutorials without FFmpeg.
+            Antigravity composites slides, callouts, captions, and lip-synced teachers automatically in Remotion (#2, $0 free) or drives DaVinci Resolve Studio (#3, $295 once) via its headless Python API for Magic Mask cutout, Fairlight audio mastering, and 4K MP4 delivery without FFmpeg.
           </p>
         </div>
       </div>
@@ -1523,14 +1593,15 @@
       <div class="avoid-panel">
         <h2>Software excluded from this list (do not buy)</h2>
         <ul>
-          <li><strong>Reallusion Suite (iClone 8, Character Creator, Cartoon Animator 5):</strong> Strictly Windows-only. Reallusion discontinued macOS support in Cartoon Animator 5 and offers no Linux builds, so none of these will run natively on your Mac Studio or Dell GB10.</li>
-          <li><strong>Dzine (dzine.ai) and Jogg.ai:</strong> Cloud-only SaaS platforms with recurring monthly subscriptions and credit caps. Running ComfyUI + Wan 2.2 S2V / LatentSync (#2) on your Dell Pro Max GB10 replaces their core talking-avatar workflow locally for $0.</li>
+          <li><strong>DaVinci Resolve Free (for automation):</strong> Starting in version 21.1, Blackmagic blocked external Python scripting on the Free edition. If Antigravity is driving Resolve, you must use DaVinci Resolve Studio ($295 once) or Remotion ($0 free).</li>
+          <li><strong>Reallusion Suite (iClone 8, Character Creator, Cartoon Animator 5):</strong> Strictly Windows-only with no macOS or Linux builds and no headless agent API for your hardware.</li>
+          <li><strong>Dzine (dzine.ai) and Jogg.ai:</strong> Cloud-only SaaS platforms with monthly subscriptions and credit limits, completely replaced locally by ComfyUI + Wan 2.2 S2V / LatentSync (#1) on your Dell Pro Max GB10.</li>
         </ul>
       </div>
     </section>
 
     <footer class="site-footer">
-      <span>Prepared for Dell Pro Max GB10 (128 GB) &amp; Mac Studio M5 Ultra (256 GB)</span>
+      <span>Built for Google Antigravity (+ Optional Codex) &middot; Dell GB10 (128 GB) &amp; Mac Studio M5 Ultra (256 GB)</span>
       <span>Zero cloud avatar subscriptions &middot; iPhone &amp; desktop ready</span>
     </footer>
   </main>
