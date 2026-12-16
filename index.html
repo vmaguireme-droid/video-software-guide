@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Video Rendering &amp; Avatar Software Guide with Demos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F6F7F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF0F5;
+      --border-hairline: #DDE2EB;
+      --border-strong: #C5CDD9;
+      --ink-primary: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #525E70;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-tint: #EFF6FF;
+      --status-free-bg: #ECFDF5;
+      --status-free-ink: #065F46;
+      --status-paid-bg: #FFFBEB;
+      --status-paid-ink: #92400E;
+      --status-sub-bg: #FEF2F2;
+      --status-sub-ink: #991B1B;
+      --status-mac-bg: #EFF6FF;
+      --status-mac-ink: #1E40AF;
+      --status-gb10-bg: #F3E8FF;
+      --status-gb10-ink: #6B21A8;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: 1.5rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sticky single-line navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .site-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 0.25rem 0;
+      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    /* Main container with iPhone safe-area padding */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem max(1.25rem, env(safe-area-inset-left)) calc(4rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-right));
+    }
+
+    /* Editorial masthead */
+    .masthead {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.75rem;
+    }
+
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.875rem, 4.5vw, 2.875rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin: 0 0 0.75rem;
+      color: var(--ink-primary);
+      max-width: 24ch;
+    }
+
+    .masthead p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    /* Hardware split summary */
+    .hardware-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hardware-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .hardware-panel h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      color: var(--ink-primary);
+    }
+
+    .hardware-panel p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    /* Sections */
+    .section-block {
+      margin-top: 2.75rem;
+      scroll-margin-top: 4.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .section-note {
+      margin: 0.35rem 0 0;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    /* Connected segmented filter control (thumb-friendly scroll on iPhone) */
+    .filter-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .filter-bar input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-bar label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .filter-bar label:hover {
+      color: var(--ink-primary);
+    }
+
+    .filter-bar input[type="radio"]:checked + label {
+      background-color: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
+    .filter-bar input[type="radio"]:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Ranked Comparison Data Table */
+    .table-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      text-align: left;
+    }
+
+    .rank-table thead th {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      background-color: var(--bg-subtle);
+      padding: 0.85rem 0.95rem;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    .rank-table tbody td {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      padding: 0.95rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .rank-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rank-table tbody tr {
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rank-table tbody tr:hover {
+      background-color: #FAFBFE;
+    }
+
+    .rank-table tbody tr.is-hidden {
+      display: none;
+    }
+
+    .rank-num {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .sw-name {
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .sw-name:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sw-role {
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .table-demo-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .table-demo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Semantic status cells inside data table */
+    .status-cell {
+      display: inline-block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .status-free {
+      background-color: var(--status-free-bg);
+      color: var(--status-free-ink);
+    }
+
+    .status-paid {
+      background-color: var(--status-paid-bg);
+      color: var(--status-paid-ink);
+    }
+
+    .status-sub {
+      background-color: var(--status-sub-bg);
+      color: var(--status-sub-ink);
+    }
+
+    .machine-mac {
+      background-color: var(--status-mac-bg);
+      color: var(--status-mac-ink);
+    }
+
+    .machine-gb10 {
+      background-color: var(--status-gb10-bg);
+      color: var(--status-gb10-ink);
+    }
+
+    .cost-detail {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--ink-muted);
+    }
+
+    .mobile-scroll-hint {
+      display: none;
+      margin: 0.5rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Detailed Ranked Breakdown with Embedded Playable Demos */
+    .breakdown-list {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .rec-item {
+      padding: 2rem;
+      border-bottom: 1px solid var(--border-hairline);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .rec-item:last-child {
+      border-bottom: none;
+    }
+
+    .rec-item.is-hidden {
+      display: none;
+    }
+
+    .rec-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .rec-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .rec-rank-label {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rec-item h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .rec-meta {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .rec-lead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .rec-summary {
+      margin: 0 0 1rem;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .rec-specs-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .rec-specs-block strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Click-to-play lightweight YouTube demo player */
+    .demo-stage {
+      width: 100%;
+    }
+
+    .demo-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #0F172A;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .demo-facade {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: none;
+      background: #0F172A;
+      cursor: pointer;
+      display: block;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .demo-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-facade:hover img {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .demo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.18) 55%, rgba(15, 23, 42, 0.1) 100%);
+      pointer-events: none;
+    }
+
+    .demo-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-facade:hover .demo-play-btn {
+      background-color: var(--accent-hover);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .demo-play-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #FFFFFF;
+      margin-left: 3px;
+    }
+
+    .demo-overlay-caption {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.7rem;
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .demo-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .demo-footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .demo-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .rec-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .rec-col h4 {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0 0 0.5rem;
+    }
+
+    .rec-col.pros h4 {
+      color: var(--status-free-ink);
+    }
+
+    .rec-col.cons h4 {
+      color: var(--status-sub-ink);
+    }
+
+    .rec-col.example h4 {
+      color: var(--accent);
+    }
+
+    .rec-col ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    .rec-col li {
+      margin-bottom: 0.45rem;
+    }
+
+    .rec-col li:last-child {
+      margin-bottom: 0;
+    }
+
+    .rec-col p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    /* Two-Machine Workflow Pipeline */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+    }
+
+    .workflow-step {
+      padding-right: 1rem;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .workflow-step:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .workflow-step h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+      color: var(--ink-primary);
+    }
+
+    .workflow-step p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    /* Excluded / Avoid list */
+    .avoid-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--status-sub-ink);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .avoid-panel h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      color: var(--ink-primary);
+    }
+
+    .avoid-panel ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    .avoid-panel li {
+      margin-bottom: 0.5rem;
+    }
+
+    .avoid-panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .avoid-panel strong {
+      color: var(--ink-primary);
+    }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Tablet & iPhone responsive breakpoints */
+    @media (max-width: 960px) {
+      .rec-lead-grid,
+      .rec-columns,
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-step {
+        padding-right: 0;
+        padding-bottom: 1.15rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .workflow-step:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand {
+        font-size: 1.0625rem;
+      }
+
+      .site-nav {
+        gap: 0.9rem;
+      }
+
+      .page-shell {
+        padding: 1.5rem 1rem calc(3rem + env(safe-area-inset-bottom));
+      }
+
+      .hardware-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-scroll-hint {
+        display: block;
+      }
+
+      .rec-item {
+        padding: 1.35rem 1.1rem;
+      }
+
+      .demo-play-btn {
+        width: 52px;
+        height: 52px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Studio Render Guide</a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#ranked-table">Table</a>
+        <a href="#detailed-breakdown">Demos</a>
+        <a href="#two-machine-plan">Workflow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="masthead">
+      <h1>Best video and avatar software to replace FFmpeg</h1>
+      <p>
+        Ranked from #1 down to the last workable option (#8) with playable video demos, pricing, pros, cons, and real tutorial examples for a Dell Pro Max GB10 (128 GB) and Mac Studio M5 Ultra (256 GB), avoiding cloud subscriptions like Dzine or Jogg.ai.
+      </p>
+    </section>
+
+    <section class="hardware-grid" aria-label="Hardware role summary">
+      <div class="hardware-panel">
+        <h2>Mac Studio M5 Ultra (256 GB, macOS)</h2>
+        <p>Primary commercial rendering, compositing, Unreal MetaHuman, Blender, and 2D animation studio. Apple Media Engines replace FFmpeg exports faster than real time.</p>
+      </div>
+      <div class="hardware-panel">
+        <h2>Dell Pro Max GB10 (128 GB, Linux ARM64 CUDA)</h2>
+        <p>Dedicated local AI avatar and lip-sync generator. Runs full-precision open-weights talking-head models offline with zero cloud credits while commercial editors stay on the Mac.</p>
+      </div>
+    </section>
+
+    <section id="ranked-table" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Ranked master comparison table</h2>
+          <p class="section-note">Tap any software title or demo link to jump directly to its embedded video demo, pros, cons, and tutorial example.</p>
+        </div>
+        <div class="filter-scroll">
+          <div class="filter-bar" role="radiogroup" aria-label="Filter software recommendations">
+            <input type="radio" name="filter" id="f-all" value="all" checked>
+            <label for="f-all">All 8</label>
+            <input type="radio" name="filter" id="f-photo" value="photo">
+            <label for="f-photo">Photorealistic</label>
+            <input type="radio" name="filter" id="f-toon" value="toon">
+            <label for="f-toon">Robots &amp; cartoons</label>
+            <input type="radio" name="filter" id="f-mac" value="mac">
+            <label for="f-mac">Mac M5 Ultra</label>
+            <input type="radio" name="filter" id="f-gb10" value="gb10">
+            <label for="f-gb10">Dell GB10</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Software</th>
+              <th>Primary machine</th>
+              <th>Cost model</th>
+              <th>Lip-sync capability</th>
+              <th>Demo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tags="all photo toon mac">
+              <td class="rank-num">#1</td>
+              <td>
+                <a class="sw-name" href="#rec-1">DaVinci Resolve Studio (or Free)</a>
+                <span class="sw-role">FFmpeg replacement &amp; mastering</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-paid">$0 or $295 once</span>
+                <span class="cost-detail">Lifetime free updates</span>
+              </td>
+              <td>Frame-accurate master audio/video sync, Voice Isolation &amp; captions</td>
+              <td><a class="table-demo-link" href="#rec-1">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all photo toon gb10">
+              <td class="rank-num">#2</td>
+              <td>
+                <a class="sw-name" href="#rec-2">ComfyUI + Wan 2.2 S2V &amp; LatentSync</a>
+                <span class="sw-role">Local Dzine / Jogg.ai replacement</span>
+              </td>
+              <td><span class="status-cell machine-gb10">Dell Pro Max GB10</span></td>
+              <td>
+                <span class="status-cell status-free">$0 Open source</span>
+                <span class="cost-detail">Zero cloud credits</span>
+              </td>
+              <td>Very high: audio-driven head motion, gestures &amp; phoneme lock</td>
+              <td><a class="table-demo-link" href="#rec-2">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all photo toon mac">
+              <td class="rank-num">#3</td>
+              <td>
+                <a class="sw-name" href="#rec-3">Unreal Engine 5 + MetaHuman</a>
+                <span class="sw-role">3D photorealistic virtual studio</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-free">$0 Free tier</span>
+                <span class="cost-detail">Free under $1M revenue</span>
+              </td>
+              <td>Studio-grade: true 3D facial rigs via audio solver or iPhone capture</td>
+              <td><a class="table-demo-link" href="#rec-3">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac gb10">
+              <td class="rank-num">#4</td>
+              <td>
+                <a class="sw-name" href="#rec-4">Blender + Rhubarb / Audio2Face</a>
+                <span class="sw-role">3D robot &amp; cartoon animation</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-free">$0 Open source</span>
+                <span class="cost-detail">Free forever</span>
+              </td>
+              <td>High: automated phoneme mouth shapes (Rhubarb) or 3D blendshapes</td>
+              <td><a class="table-demo-link" href="#rec-4">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac">
+              <td class="rank-num">#5</td>
+              <td>
+                <a class="sw-name" href="#rec-5">Moho 14 Pro</a>
+                <span class="sw-role">2D cartoon &amp; robot studio</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-paid">$399.99 once</span>
+                <span class="cost-detail">Perpetual license</span>
+              </td>
+              <td>High: automatic audio-to-mouth switch layers with manual polish</td>
+              <td><a class="table-demo-link" href="#rec-5">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all photo toon mac">
+              <td class="rank-num">#6</td>
+              <td>
+                <a class="sw-name" href="#rec-6">Apple Final Cut Pro + Motion</a>
+                <span class="sw-role">Fast Mac-native editing</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-paid">$349.98 once</span>
+                <span class="cost-detail">$299.99 + $49.99</span>
+              </td>
+              <td>Timeline audio-video sync and fast clip assembly with callouts</td>
+              <td><a class="table-demo-link" href="#rec-6">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac">
+              <td class="rank-num">#7</td>
+              <td>
+                <a class="sw-name" href="#rec-7">Live2D Cubism + VTube Studio</a>
+                <span class="sw-role">Live 2D illustrated puppeteering</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-sub">$0 Free / ~$14/mo Pro</span>
+                <span class="cost-detail">Free tier has limits</span>
+              </td>
+              <td>High: real-time microphone phoneme morphing &amp; webcam tracking</td>
+              <td><a class="table-demo-link" href="#rec-7">Watch demo</a></td>
+            </tr>
+            <tr data-tags="all toon mac">
+              <td class="rank-num">#8</td>
+              <td>
+                <a class="sw-name" href="#rec-8">Adobe Character Animator (Starter)</a>
+                <span class="sw-role">Instant template puppeteering</span>
+              </td>
+              <td><span class="status-cell machine-mac">Mac Studio M5 Ultra</span></td>
+              <td>
+                <span class="status-cell status-sub">$0 Starter / $69.99/mo Pro</span>
+                <span class="cost-detail">Use free Starter tier only</span>
+              </td>
+              <td>High: instant webcam and microphone lip sync with built-in puppets</td>
+              <td><a class="table-demo-link" href="#rec-8">Watch demo</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mobile-scroll-hint">Swipe table sideways to view all columns, or scroll down to watch every demo inline.</p>
+    </section>
+
+    <section id="detailed-breakdown" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Playable demos, pros, cons, and tutorial examples</h2>
+          <p class="section-note">Tap any video preview to play inline on iPhone or desktop, or tap Open in YouTube for full-screen native playback.</p>
+        </div>
+      </div>
+
+      <div class="breakdown-list">
+        <article id="rec-1" class="rec-item" data-tags="all photo toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#1</span>
+              <h3>DaVinci Resolve Studio (or Free Edition)</h3>
+            </div>
+            <span class="rec-meta">Best overall FFmpeg replacement &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                The undisputed commercial cornerstone for replacing FFmpeg. It combines non-linear video editing, Fusion compositing, Fairlight studio audio mastering, automatic subtitles, and hardware-accelerated 4K rendering in one Mac-native app.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Free, 4K 60fps, no watermark) or $295 one-time (Studio)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
+                <span><strong>Best role:</strong> Final rendering, background cutout, audio &amp; captions</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="LmP7DRts9X8" data-title="DaVinci Resolve Magic Mask demo">
+                <button type="button" class="demo-facade" aria-label="Play DaVinci Resolve Magic Mask demo">
+                  <img src="https://i.ytimg.com/vi/LmP7DRts9X8/hqdefault.jpg" alt="DaVinci Resolve Magic Mask demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Magic Mask background cutout (2:11)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Creator Fix &middot; Magic Mask workflow</span>
+                <a href="https://www.youtube.com/watch?v=LmP7DRts9X8" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Replaces FFmpeg completely with visual timelines and blazing Apple Media Engine encoding.</li>
+                <li>Studio Magic Mask cleanly cuts out avatars and robots without needing a green screen.</li>
+                <li>Built-in Fairlight Voice Isolation and auto-captions save hours per tutorial.</li>
+                <li>One-time $295 perpetual license includes lifetime updates with zero monthly subscription.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Does not generate talking avatars on its own; pairs with #2 through #8 for presenter clips.</li>
+                <li>No native Linux ARM64 build for the Dell Pro Max GB10 (runs on Mac Studio only).</li>
+                <li>Magic Mask, Voice Isolation, and auto-subtitles require the paid Studio tier.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Layer a 4K software screen recording on Track 1 and a lip-synced instructor clip from your GB10 on Track 2. Cut out the background with Magic Mask, clean narration with Voice Isolation, auto-generate captions, and export a 10-minute 4K MP4 in roughly 90 seconds.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-2" class="rec-item" data-tags="all photo toon gb10">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#2</span>
+              <h3>ComfyUI with Wan 2.2 S2V, InfiniteTalk &amp; LatentSync</h3>
+            </div>
+            <span class="rec-meta">Direct local replacement for Dzine &amp; Jogg.ai &middot; Dell Pro Max GB10</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                The closest local alternative to Dzine and Jogg.ai running 100% offline on your own hardware. Your GB10's 128 GB of unified CUDA memory handles full-precision 14B speech-to-video models with zero cloud fees.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Free, open source; zero per-minute credits)</span>
+                <span><strong>Machine:</strong> Dell Pro Max GB10 (128 GB CUDA)</span>
+                <span><strong>Best role:</strong> Image + narration audio to lip-synced avatar video</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="ilT_MeUZBgw" data-title="Wan 2.2 S2V ComfyUI speech-to-video demo">
+                <button type="button" class="demo-facade" aria-label="Play Wan 2.2 S2V ComfyUI demo">
+                  <img src="https://i.ytimg.com/vi/ilT_MeUZBgw/hqdefault.jpg" alt="Wan 2.2 S2V ComfyUI demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Wan 2.2 S2V Speech-to-Video in ComfyUI</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>FoxtonAI &middot; Local ComfyUI lip-sync workflow</span>
+                <a href="https://www.youtube.com/watch?v=ilT_MeUZBgw" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Completely free and open source with zero per-minute credits, watermarks, or cloud uploads.</li>
+                <li>Works identically for photorealistic humans, glossy 3D robots, and cartoon portraits.</li>
+                <li>Generates natural blinking, head turns, and gestures alongside sharp phoneme lip sync.</li>
+                <li>128 GB unified memory on the GB10 runs full-quality weights without memory bottlenecks.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Node-based workflow requires initial setup and model downloads before first use.</li>
+                <li>Renders slower than real time, so long lessons work best split into 30-to-60 second clips.</li>
+                <li>Occasional subtle AI artifacts can appear on rapid hand movements or busy backgrounds.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Feed one crisp portrait of a photorealistic instructor (or a matte-white teaching robot) plus a 45-second narration clip into Wan 2.2 S2V on your GB10, lock phonemes with LatentSync, and send the finished talking clip over LAN to your Mac Studio for Resolve compositing.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-3" class="rec-item" data-tags="all photo toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#3</span>
+              <h3>Unreal Engine 5 with MetaHuman Creator &amp; Animator</h3>
+            </div>
+            <span class="rec-meta">Highest-fidelity 3D photorealism &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                When you want broadcast-grade photorealistic human presenters with zero AI warping or flickering, Unreal Engine 5 and MetaHuman provide genuine 3D digital humans inside controllable virtual studios alongside 3D robots.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Free under $1M gross revenue; royalty-free for free tutorials)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
+                <span><strong>Best role:</strong> Artifact-free photorealistic human &amp; robot 3D studio</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="HG4dUUbK4gY" data-title="Unreal Engine MetaHuman audio lip sync demo">
+                <button type="button" class="demo-facade" aria-label="Play Unreal Engine MetaHuman lip sync demo">
+                  <img src="https://i.ytimg.com/vi/HG4dUUbK4gY/hqdefault.jpg" alt="Unreal Engine MetaHuman lip sync demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: MetaHuman audio &amp; webcam lip sync (6:36)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Reality Forge &middot; Recorded audio lip sync</span>
+                <a href="https://www.youtube.com/watch?v=HG4dUUbK4gY" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>True 3D facial rigging delivers unmatched lip sync, crisp teeth, and natural eye contact.</li>
+                <li>Audio-to-face solving or free iPhone Live Link Face capture produces cinematic realism.</li>
+                <li>256 GB on the Mac Studio M5 Ultra easily handles strand hair, studio lighting, and 4K sets.</li>
+                <li>Completely free for free tutorials and commercial projects under $1M revenue.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Steepest initial learning curve for lighting, camera sequencing, and Movie Render Queue.</li>
+                <li>Projects and high-resolution studio assets require substantial external drive space.</li>
+                <li>No one-click Linux ARM64 editor build for the GB10 without compiling from source.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Stage a photorealistic MetaHuman teacher beside a 3D whiteboard and an animated robot co-host in a sunlit virtual lab. Drive both characters' mouths directly from recorded lesson audio, switch between virtual cameras, and export clean 4K frames from Movie Render Queue.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-4" class="rec-item" data-tags="all toon mac gb10">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#4</span>
+              <h3>Blender with Rhubarb Lip Sync or NVIDIA Audio2Face</h3>
+            </div>
+            <span class="rec-meta">Best free 3D robot &amp; cartoon suite &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                The premier open-source 3D creation suite for building and animating custom robot teachers, stylized cartoon mentors, and 2D Grease Pencil characters, with native Metal GPU rendering on your Mac Studio.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Free, open source forever)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (optional GB10 community build)</span>
+                <span><strong>Best role:</strong> Custom 3D robots, Pixar-style cartoons &amp; alpha overlays</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="R_7MIoIqZec" data-title="Blender Rhubarb Lip Sync tutorial demo">
+                <button type="button" class="demo-facade" aria-label="Play Blender Rhubarb Lip Sync demo">
+                  <img src="https://i.ytimg.com/vi/R_7MIoIqZec/hqdefault.jpg" alt="Blender Rhubarb Lip Sync demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Automatic Blender Rhubarb lip sync (5:38)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>RA Animation &middot; Automated mouth shapes</span>
+                <a href="https://www.youtube.com/watch?v=R_7MIoIqZec" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Total creative freedom for custom robot designs, LED visor mouths, and cartoon rigs.</li>
+                <li>Free Rhubarb Lip Sync add-on maps narration audio to mouth shapes automatically in seconds.</li>
+                <li>Eevee viewport renders transparent-background character overlays rapidly on M5 Ultra.</li>
+                <li>Built-in Video Sequence Editor can also replace simple FFmpeg assembly tasks.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Rigging a character from scratch takes practice (accelerated by pre-rigged models).</li>
+                <li>Less suited for hyper-realistic human skin and hair than Unreal Engine MetaHumans.</li>
+                <li>Linux ARM64 GPU acceleration on the GB10 requires community CUDA builds.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Load a pre-rigged friendly robot teacher with an animated glowing visor mouth, feed your 5-minute narration WAV into Rhubarb Lip Sync to populate mouth keyframes automatically, add reusable pointing gestures, and render a transparent ProRes 4444 overlay in Eevee.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-5" class="rec-item" data-tags="all toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#5</span>
+              <h3>Moho 14 Pro</h3>
+            </div>
+            <span class="rec-meta">Fastest commercial 2D character studio &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                The strongest non-subscription commercial 2D animation software on macOS. Built for creators who want polished, broadcast-style 2D cartoon and 2D robot teachers without paying monthly Adobe fees.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $399.99 one-time perpetual license</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
+                <span><strong>Best role:</strong> Fast repeatable 2D cartoon &amp; robot tutorial hosts</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="_0t3b6pnkH4" data-title="Moho 14 Pro lip sync tutorial demo">
+                <button type="button" class="demo-facade" aria-label="Play Moho 14 Pro lip sync demo">
+                  <img src="https://i.ytimg.com/vi/_0t3b6pnkH4/hqdefault.jpg" alt="Moho 14 Pro lip sync demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Moho 3 ways to animate lip sync (8:16)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Learn2Loop &middot; Automatic &amp; switch-layer sync</span>
+                <a href="https://www.youtube.com/watch?v=_0t3b6pnkH4" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>One-time $399.99 perpetual license with fast native Apple Silicon performance.</li>
+                <li>Built-in automatic lip sync maps voice files to crisp cartoon mouth shapes in seconds.</li>
+                <li>Smart Bones rigging makes head turns and gestures reusable across every tutorial episode.</li>
+                <li>Much faster weekly episode turnaround than 3D animation once your rig is ready.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Strictly 2D illustrated and vector styles; cannot create photorealistic human avatars.</li>
+                <li>Higher upfront cost ($399.99) compared to free open-source options like Blender.</li>
+                <li>macOS and Windows only (no Linux support for the Dell GB10).</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Rig a cheerful 2D cartoon professor or retro robot mascot once with 10 mouth shapes and saved pointing poses. For each lesson, drop in your 8-minute voiceover to auto-sync the whole talk track in seconds, export with transparency, and composite over your slides in Resolve.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-6" class="rec-item" data-tags="all photo toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#6</span>
+              <h3>Apple Final Cut Pro + Apple Motion</h3>
+            </div>
+            <span class="rec-meta">Simpler Mac-native FFmpeg replacement &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                A streamlined, one-time-purchase alternative to DaVinci Resolve if you want the simplest, fastest Mac-native tutorial assembly and reusable animated callouts with minimal interface complexity.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $299.99 (Final Cut Pro) + $49.99 (Motion) one-time</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
+                <span><strong>Best role:</strong> High-speed Mac editing &amp; reusable tutorial callouts</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="Br2XsoMz5A8" data-title="Final Cut Pro motion tracking callouts demo">
+                <button type="button" class="demo-facade" aria-label="Play Final Cut Pro callouts demo">
+                  <img src="https://i.ytimg.com/vi/Br2XsoMz5A8/hqdefault.jpg" alt="Final Cut Pro callouts demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Motion tracking callouts in Final Cut Pro (3:52)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Simple Video Making &middot; Tutorial callouts</span>
+                <a href="https://www.youtube.com/watch?v=Br2XsoMz5A8" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Deepest optimization for Apple M5 Ultra Media Engines with near-instant exports.</li>
+                <li>Magnetic timeline makes trimming pauses and syncing screen recordings effortless.</li>
+                <li>Apple Motion ($49.99) creates reusable animated callout boxes, arrows, and lower thirds.</li>
+                <li>One-time Mac App Store purchase with years of free Apple updates.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Does not generate avatars or lip sync itself; requires pairing with #2, #3, #4, or #5.</li>
+                <li>Less advanced built-in background cutout and audio cleanup than DaVinci Resolve Studio.</li>
+                <li>macOS exclusive (will not run on Linux or Windows).</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Place a lip-synced presenter clip from your GB10 next to a macOS screen capture on the magnetic timeline, drop reusable Apple Motion callout arrows onto UI buttons as your teacher explains each step, and render a 4K HEVC tutorial faster than real time.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-7" class="rec-item" data-tags="all toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#7</span>
+              <h3>Live2D Cubism + VTube Studio</h3>
+            </div>
+            <span class="rec-meta">Real-time 2D illustrated puppeteering &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                Ideal if you want to record an expressive 2D illustrated cartoon or cute robot teacher live while speaking into your microphone, eliminating render wait times completely.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Free limited tier) or ~$14/month (Cubism Pro)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (macOS)</span>
+                <span><strong>Best role:</strong> Single-take live 2D illustrated character commentary</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="oJCkqsQ_x_U" data-title="VTube Studio advanced lip sync demo">
+                <button type="button" class="demo-facade" aria-label="Play VTube Studio advanced lip sync demo">
+                  <img src="https://i.ytimg.com/vi/oJCkqsQ_x_U/hqdefault.jpg" alt="VTube Studio lip sync demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: VTube Studio advanced lip sync (1:10)</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Pandoramonium &middot; Live mic lip-sync test</span>
+                <a href="https://www.youtube.com/watch?v=oJCkqsQ_x_U" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Records smooth lip sync, eye blinks, and head tilts live in one pass with zero render wait.</li>
+                <li>Fluid 2.5D motion from flat layered artwork gives charming, lively expressions.</li>
+                <li>Free tiers let you test and record basic rigs before spending anything.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Cannot create photorealistic human avatars; style leans illustrated or VTuber-focused.</li>
+                <li>Custom model rigging has a steep learning curve unless you buy a ready-made rig.</li>
+                <li>Upgrading beyond Free limits to Cubism Pro requires a recurring subscription (~$14/month).</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Load an illustrated cartoon robot mascot into VTube Studio on your Mac Studio over a solid green backdrop, record your screen and live lip-synced robot commentary together in a single take, and key out the green background in DaVinci Resolve.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rec-8" class="rec-item" data-tags="all toon mac">
+          <div class="rec-top">
+            <div class="rec-title-group">
+              <span class="rec-rank-label">#8</span>
+              <h3>Adobe Character Animator (Starter Mode)</h3>
+            </div>
+            <span class="rec-meta">Last workable zero-cost option &middot; Mac Studio M5 Ultra</span>
+          </div>
+          <div class="rec-lead-grid">
+            <div>
+              <p class="rec-summary">
+                Ranks last among workable options because only its free Starter Mode avoids Adobe's steep Creative Cloud subscription. It stays useful strictly for ultra-fast, zero-setup cartoon intros using built-in puppets.
+              </p>
+              <div class="rec-specs-block">
+                <span><strong>Cost:</strong> $0 (Starter Mode free tier; skip $69.99/mo Pro plan)</span>
+                <span><strong>Machine:</strong> Mac Studio M5 Ultra (native Apple Silicon)</span>
+                <span><strong>Best role:</strong> Instant template-based cartoon intros &amp; callouts</span>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-player" data-video-id="3TGOhygJbJ0" data-title="Adobe Character Animator free Starter Mode demo">
+                <button type="button" class="demo-facade" aria-label="Play Adobe Character Animator Starter Mode demo">
+                  <img src="https://i.ytimg.com/vi/3TGOhygJbJ0/hqdefault.jpg" alt="Adobe Character Animator Starter Mode demo thumbnail" loading="lazy">
+                  <span class="demo-scrim"></span>
+                  <span class="demo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="demo-overlay-caption">Demo: Free Adobe Character Animator Starter Mode</span>
+                </button>
+              </div>
+              <div class="demo-footer">
+                <span>Okay Samurai &middot; Free Starter Mode walkthrough</span>
+                <a href="https://www.youtube.com/watch?v=3TGOhygJbJ0" target="_blank" rel="noopener">Open in YouTube</a>
+              </div>
+            </div>
+          </div>
+          <div class="rec-columns">
+            <div class="rec-col pros">
+              <h4>Pros</h4>
+              <ul>
+                <li>Free Starter Mode runs natively on Apple Silicon with instant webcam and mic lip sync.</li>
+                <li>Zero rigging required; record a talking cartoon or robot puppet in under five minutes.</li>
+                <li>Exports clean video clips ready to drop directly into DaVinci Resolve or Final Cut Pro.</li>
+              </ul>
+            </div>
+            <div class="rec-col cons">
+              <h4>Cons</h4>
+              <ul>
+                <li>Free Starter Mode restricts you to Adobe's built-in puppets and simplified controls.</li>
+                <li>Importing custom characters locks behind Creative Cloud Pro (~$69.99/month).</li>
+                <li>Strictly 2D cartoons; no photorealistic avatars and no Linux support for the GB10.</li>
+              </ul>
+            </div>
+            <div class="rec-col example">
+              <h4>Tutorial example</h4>
+              <p>
+                Open Starter Mode, pick a built-in cartoon robot puppet, read a punchy 60-second tutorial intro into your microphone while nodding naturally on webcam, and export the clip as a fun opener before cutting to your main screen recording.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="two-machine-plan" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Recommended two-machine production workflow</h2>
+          <p class="section-note">How to combine Ranks #1 through #4 across your Dell Pro Max GB10 and Mac Studio M5 Ultra for zero monthly fees.</p>
+        </div>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="workflow-step">
+          <h3>Step 1: Generate talking presenters on Dell GB10</h3>
+          <p>
+            Run ComfyUI with Wan 2.2 S2V and LatentSync (#2) on the GB10's 128 GB CUDA memory to convert voiceover clips and character portraits (photorealistic humans, robots, or cartoons) into lip-synced presenter footage offline.
+          </p>
+        </div>
+        <div class="workflow-step">
+          <h3>Step 2: Render 3D/2D hero rigs on Mac Studio</h3>
+          <p>
+            When you need full 3D studio cameras or repeatable mascots with zero AI artifacts, animate photorealistic MetaHumans in Unreal Engine 5 (#3) and custom robots or cartoon teachers in Blender (#4) or Moho 14 Pro (#5).
+          </p>
+        </div>
+        <div class="workflow-step">
+          <h3>Step 3: Master and export in DaVinci Resolve</h3>
+          <p>
+            Combine your screen recordings, slides, and avatar clips in DaVinci Resolve Studio (#1) on the Mac Studio M5 Ultra. Cut out backgrounds with Magic Mask, clean narration with Voice Isolation, auto-caption, and render 4K tutorials without FFmpeg.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Software to avoid">
+      <div class="avoid-panel">
+        <h2>Software excluded from this list (do not buy)</h2>
+        <ul>
+          <li><strong>Reallusion Suite (iClone 8, Character Creator, Cartoon Animator 5):</strong> Strictly Windows-only. Reallusion discontinued macOS support in Cartoon Animator 5 and offers no Linux builds, so none of these will run natively on your Mac Studio or Dell GB10.</li>
+          <li><strong>Dzine (dzine.ai) and Jogg.ai:</strong> Cloud-only SaaS platforms with recurring monthly subscriptions and credit caps. Running ComfyUI + Wan 2.2 S2V / LatentSync (#2) on your Dell Pro Max GB10 replaces their core talking-avatar workflow locally for $0.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Prepared for Dell Pro Max GB10 (128 GB) &amp; Mac Studio M5 Ultra (256 GB)</span>
+      <span>Zero cloud avatar subscriptions &middot; iPhone &amp; desktop ready</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const radios = document.querySelectorAll('.filter-bar input[type="radio"]');
+      const rows = document.querySelectorAll('.rank-table tbody tr');
+      const cards = document.querySelectorAll('.rec-item');
+
+      function applyFilter(tag) {
+        rows.forEach((row) => {
+          const tags = (row.getAttribute('data-tags') || '').split(' ');
+          row.classList.toggle('is-hidden', !tags.includes(tag));
+        });
+        cards.forEach((card) => {
+          const tags = (card.getAttribute('data-tags') || '').split(' ');
+          card.classList.toggle('is-hidden', !tags.includes(tag));
+        });
+      }
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          applyFilter(e.target.value);
+        });
+      });
+
+      const players = document.querySelectorAll('.demo-player');
+      players.forEach((player) => {
+        const button = player.querySelector('.demo-facade');
+        if (!button) return;
+        button.addEventListener('click', () => {
+          const videoId = player.getAttribute('data-video-id');
+          const title = player.getAttribute('data-title') || 'Software video demo';
+          if (!videoId) return;
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&playsinline=1&rel=0';
+          iframe.title = title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.innerHTML = '';
+          player.appendChild(iframe);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
